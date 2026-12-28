@@ -140,6 +140,8 @@ const skills: string[] = [
   "PostgreSQL",
   "Figma",
   "VS Code",
+  "Python",
+  "Docker",
 ];
 
 function buildRow(list: string[], extraClass: string): HTMLDivElement {
