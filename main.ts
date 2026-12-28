@@ -221,14 +221,14 @@ const portfolioProjects: Project[] = [
     website: "https://kmb1122.github.io/MovieSearchProject/",
   },
   {
-    image: new URL("./Pimages/Project-Library.png", import.meta.url).href,
-    imageAlt: "Library Project",
-    title: "Library React Project",
-    technologies: "HTML, CSS, JavaScript, React",
+    image: new URL("./Pimages/ClientDesk.png", import.meta.url).href,
+    imageAlt: "Client Desk UI",
+    title: "Client Desk",
+    technologies: "Next.js, React, TypeScript, Tailwind CSS, Firebase",
     description:
-      "Built with Create React App, featuring dynamic routing, sorting, and cart functionality.",
-    github: "https://github.com/kmb1122/Library-React-Project",
-    website: "https://library-react-project-xi.vercel.app/",
+      "ClientDesk gives freelance developers and their clients one shared place to request work, agree on a price and date, and follow it through to completion.",
+    github: "https://github.com/kmb1122/Client-Desk",
+    website: "https://client-desk-eight.vercel.app/",
   },
 ];
 
