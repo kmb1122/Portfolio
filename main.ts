@@ -219,13 +219,13 @@ const portfolioProjects: Project[] = [
     website: "https://kim-internship-phi.vercel.app/",
   },
   {
-    image: new URL("./Pimages/Project-Library.png", import.meta.url).href,
-    imageLarge: new URL("./Pimages/MovieSearch-1100.webp", import.meta.url).href,
+    image: new URL("./Pimages/Project-Library-700.webp", import.meta.url).href,
+    imageLarge: new URL("./Pimages/Project-Library-1100.webp", import.meta.url).href,
     imageAlt: "Library Project",
     title: "Library Project",
     technologies: "HTML, CSS, JavaScript, React",
     description:
-      "A functioning library app that was engineered using React. Showcase dynmaic routing, a sorting feature, and a cart functionality.",
+      "A functioning library app that was engineered using React. Showcase dynamic routing, a sorting feature, and a cart functionality.",
     github: "https://github.com/kmb1122/Library-React-Project",
     website: "https://library-react-project-xi.vercel.app/",
   },
