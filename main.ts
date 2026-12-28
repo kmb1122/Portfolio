@@ -157,7 +157,8 @@ $("m2").appendChild(buildRow([...skills].reverse(), "r"));
 
 /* ---------- Projects ---------- */
 type Project = {
-  image: string;
+  image: string; // 700px wide
+  imageLarge: string; // 1100px wide, for high-resolution screens
   imageAlt: string;
   title: string;
   technologies: string;
@@ -169,7 +170,11 @@ type Project = {
 const portfolioProjects: Project[] = [
   {
     image: new URL(
-      "./Pimages/TeacherInterventionDashboard.png",
+      "./Pimages/TeacherInterventionDashboard-700.webp",
+      import.meta.url,
+    ).href,
+    imageLarge: new URL(
+      "./Pimages/TeacherInterventionDashboard-1100.webp",
       import.meta.url,
     ).href,
     imageAlt: "Teacher Intervention Dashboard",
@@ -181,7 +186,8 @@ const portfolioProjects: Project[] = [
     website: "https://teacher-intervention-dashboard.vercel.app/",
   },
   {
-    image: new URL("./Pimages/Summarist-Internship.png", import.meta.url).href,
+    image: new URL("./Pimages/Summarist-Internship-700.webp", import.meta.url).href,
+    imageLarge: new URL("./Pimages/Summarist-Internship-1100.webp", import.meta.url).href,
     imageAlt: "Summarist Internship Project",
     title: "Summarist Internship",
     technologies: "HTML, CSS, TypeScript, React, Next.js, Firestore",
@@ -191,7 +197,8 @@ const portfolioProjects: Project[] = [
     website: "https://summarist-internship-kohl.vercel.app/",
   },
   {
-    image: new URL("./Pimages/Skinstric.png", import.meta.url).href,
+    image: new URL("./Pimages/Skinstric-700.webp", import.meta.url).href,
+    imageLarge: new URL("./Pimages/Skinstric-1100.webp", import.meta.url).href,
     imageAlt: "Skinstric Internship Project",
     title: "Skinstric Internship",
     technologies: "HTML, CSS, TypeScript, React, Next.js, GSAP animations",
@@ -201,7 +208,8 @@ const portfolioProjects: Project[] = [
     website: "https://skinstric-internship-peach.vercel.app/",
   },
   {
-    image: new URL("./Pimages/FES-Internship.png", import.meta.url).href,
+    image: new URL("./Pimages/FES-Internship-700.webp", import.meta.url).href,
+    imageLarge: new URL("./Pimages/FES-Internship-1100.webp", import.meta.url).href,
     imageAlt: "Frontend Simplified Internship Project",
     title: "Internship with FES",
     technologies: "HTML, CSS, JavaScript, React, Node",
@@ -211,17 +219,19 @@ const portfolioProjects: Project[] = [
     website: "https://kim-internship-phi.vercel.app/",
   },
   {
-    image: new URL("./Pimages/MovieSearch.png", import.meta.url).href,
-    imageAlt: "Movie Search API Project",
-    title: "Movie Search API",
+    image: new URL("./Pimages/Project-Library.png", import.meta.url).href,
+    imageLarge: new URL("./Pimages/MovieSearch-1100.webp", import.meta.url).href,
+    imageAlt: "Library Project",
+    title: "Library Project",
     technologies: "HTML, CSS, JavaScript, React",
     description:
-      "Fetches movie data from two different APIs, with loading states, CSS animations, and sorting.",
-    github: "https://github.com/kmb1122/MovieSearchProject",
-    website: "https://kmb1122.github.io/MovieSearchProject/",
+      "A functioning library app that was engineered using React. Showcase dynmaic routing, a sorting feature, and a cart functionality.",
+    github: "https://github.com/kmb1122/Library-React-Project",
+    website: "https://library-react-project-xi.vercel.app/",
   },
   {
-    image: new URL("./Pimages/ClientDesk.png", import.meta.url).href,
+    image: new URL("./Pimages/ClientDesk-700.webp", import.meta.url).href,
+    imageLarge: new URL("./Pimages/ClientDesk-1100.webp", import.meta.url).href,
     imageAlt: "Client Desk UI",
     title: "Client Desk",
     technologies: "Next.js, React, TypeScript, Tailwind CSS, Firebase",
@@ -240,9 +250,11 @@ function createProjectCard(project: Project, index: number): HTMLElement {
 
   const image = document.createElement("img");
   image.className = "proj-image";
-  image.src = project.image;
   image.alt = project.imageAlt;
   image.loading = "lazy";
+  image.sizes = "(max-width: 760px) 100vw, (max-width: 950px) 50vw, 335px";
+  image.srcset = `${project.image} 700w, ${project.imageLarge} 1100w`;
+  image.src = project.image;
   image.decoding = "async";
 
   const number = document.createElement("div");
@@ -251,6 +263,10 @@ function createProjectCard(project: Project, index: number): HTMLElement {
 
   const title = document.createElement("h3");
   title.textContent = project.title;
+
+  const heading = document.createElement("div");
+  heading.className = "proj-head";
+  heading.append(number, title);
 
   const description = document.createElement("p");
   description.textContent = project.description;
@@ -274,7 +290,7 @@ function createProjectCard(project: Project, index: number): HTMLElement {
     links.appendChild(link);
   });
 
-  card.append(image, number, title, description, stack, links);
+  card.append(image, heading, description, stack, links);
   return card;
 }
 
