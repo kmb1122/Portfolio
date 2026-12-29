@@ -169,6 +169,17 @@ type Project = {
 
 const portfolioProjects: Project[] = [
   {
+    image: new URL("./Pimages/ClientDesk-700.webp", import.meta.url).href,
+    imageLarge: new URL("./Pimages/ClientDesk-1100.webp", import.meta.url).href,
+    imageAlt: "Client Desk UI",
+    title: "Client Desk",
+    technologies: "Next.js, React, TypeScript, Tailwind CSS, Firebase",
+    description:
+      "ClientDesk gives freelance developers and their clients one shared place to request work, agree on a price and date, and follow it through to completion.",
+    github: "https://github.com/kmb1122/Client-Desk",
+    website: "https://client-desk-eight.vercel.app/",
+  },
+  {
     image: new URL(
       "./Pimages/TeacherInterventionDashboard-700.webp",
       import.meta.url,
@@ -228,17 +239,6 @@ const portfolioProjects: Project[] = [
       "A functioning library app that was engineered using React. Showcase dynamic routing, a sorting feature, and a cart functionality.",
     github: "https://github.com/kmb1122/Library-React-Project",
     website: "https://library-react-project-xi.vercel.app/",
-  },
-  {
-    image: new URL("./Pimages/ClientDesk-700.webp", import.meta.url).href,
-    imageLarge: new URL("./Pimages/ClientDesk-1100.webp", import.meta.url).href,
-    imageAlt: "Client Desk UI",
-    title: "Client Desk",
-    technologies: "Next.js, React, TypeScript, Tailwind CSS, Firebase",
-    description:
-      "ClientDesk gives freelance developers and their clients one shared place to request work, agree on a price and date, and follow it through to completion.",
-    github: "https://github.com/kmb1122/Client-Desk",
-    website: "https://client-desk-eight.vercel.app/",
   },
 ];
 
